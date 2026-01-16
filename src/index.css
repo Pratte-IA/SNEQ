@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* SNEQ Color Palette - Elegant Catholic Women's Community */
+    
+    /* Primary: Vinho Profundo - Deep Wine */
+    --primary: 345 41% 30%;
+    --primary-foreground: 30 20% 96%;
+    
+    /* Background: Areia Quente - Warm Sand */
+    --background: 30 20% 96%;
+    --foreground: 345 41% 20%;
+    
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 345 41% 20%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 345 41% 20%;
+    
+    /* Secondary: Rosa Queimado - Burnt Rose */
+    --secondary: 0 40% 63%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Muted: Soft tones */
+    --muted: 30 15% 90%;
+    --muted-foreground: 0 0% 43%;
+    
+    /* Accent: Dourado Suave - Soft Gold */
+    --accent: 43 50% 53%;
+    --accent-foreground: 345 41% 15%;
+    
+    /* Olive: Verde Oliva Suave */
+    --olive: 78 26% 48%;
+    --olive-foreground: 0 0% 100%;
+    
+    /* Warm Gray */
+    --warm-gray: 0 0% 43%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 345 41% 30%;
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 30 20% 96%;
+    --sidebar-foreground: 345 41% 20%;
+    --sidebar-primary: 345 41% 30%;
+    --sidebar-primary-foreground: 30 20% 96%;
+    --sidebar-accent: 43 50% 53%;
+    --sidebar-accent-foreground: 345 41% 15%;
+    --sidebar-border: 30 20% 88%;
+    --sidebar-ring: 345 41% 30%;
+
+    /* Custom gradients and effects */
+    --gradient-primary: linear-gradient(135deg, hsl(345 41% 30%), hsl(345 41% 40%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 50% 53%), hsl(43 60% 63%));
+    --gradient-warm: linear-gradient(180deg, hsl(30 20% 96%), hsl(30 15% 92%));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(345 41% 30% / 0.08);
+    --shadow-card: 0 2px 12px -2px hsl(345 41% 30% / 0.06);
+    --shadow-elevated: 0 8px 32px -8px hsl(345 41% 30% / 0.12);
+  }
+
+  .dark {
+    --background: 345 41% 8%;
+    --foreground: 30 20% 96%;
+    
+    --card: 345 41% 12%;
+    --card-foreground: 30 20% 96%;
+    
+    --popover: 345 41% 12%;
+    --popover-foreground: 30 20% 96%;
+    
+    --primary: 30 20% 96%;
+    --primary-foreground: 345 41% 20%;
+    
+    --secondary: 0 40% 45%;
+    --secondary-foreground: 30 20% 96%;
+    
+    --muted: 345 41% 18%;
+    --muted-foreground: 30 15% 65%;
+    
+    --accent: 43 50% 45%;
+    --accent-foreground: 30 20% 96%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 30 20% 96%;
+    
+    --border: 345 41% 18%;
+    --input: 345 41% 18%;
+    --ring: 30 20% 96%;
+    
+    --sidebar-background: 345 41% 10%;
+    --sidebar-foreground: 30 20% 96%;
+    --sidebar-primary: 30 20% 96%;
+    --sidebar-primary-foreground: 345 41% 20%;
+    --sidebar-accent: 43 50% 45%;
+    --sidebar-accent-foreground: 30 20% 96%;
+    --sidebar-border: 345 41% 18%;
+    --sidebar-ring: 30 20% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .sneq-card {
+    @apply bg-card rounded-2xl p-6;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sneq-button-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:opacity-90 hover:scale-[1.02];
+    @apply active:scale-[0.98];
+  }
+
+  .sneq-button-secondary {
+    @apply bg-transparent border-2 border-primary text-primary px-6 py-3 rounded-xl font-medium;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:bg-primary/5;
+  }
+
+  .sneq-button-soft {
+    @apply bg-muted text-muted-foreground px-6 py-3 rounded-xl font-medium;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:bg-muted/80;
+  }
+
+  .sneq-input {
+    @apply w-full bg-white border border-border rounded-xl px-4 py-3;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary;
+    @apply transition-all duration-200;
+  }
+
+  .sneq-checkbox {
+    @apply w-5 h-5 rounded-md border-2 border-primary/40;
+    @apply checked:bg-primary checked:border-primary;
+    @apply transition-all duration-200;
+  }
+
+  .sneq-reaction {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full;
+    @apply bg-muted text-muted-foreground text-sm font-medium;
+    @apply transition-all duration-200;
+    @apply hover:bg-primary/10 hover:text-primary;
+    @apply active:scale-95;
+  }
+
+  .sneq-reaction-active {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .sneq-tab {
+    @apply flex flex-col items-center gap-1 py-2 px-4;
+    @apply text-muted-foreground text-xs font-medium;
+    @apply transition-all duration-200;
+  }
+
+  .sneq-tab-active {
+    @apply text-primary;
+  }
+
+  .sneq-heading-display {
+    font-family: 'Cormorant Garamond', serif;
+    @apply text-3xl md:text-4xl font-semibold leading-tight;
+  }
+
+  .sneq-heading-section {
+    font-family: 'Cormorant Garamond', serif;
+    @apply text-2xl font-semibold;
+  }
+
+  .sneq-text-spiritual {
+    font-family: 'Cormorant Garamond', serif;
+    @apply text-xl md:text-2xl italic leading-relaxed;
+  }
+
+  .sneq-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .sneq-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
